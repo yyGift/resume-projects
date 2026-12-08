@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html data-page-node-id="0Sv80fqRYZSMNvTAjiT2gb" lang="zh-CN">
+<head data-page-node-id="jZNuTivWtIa5vwnmtUbLzM">
+<script data-page-node-id="PWKfF4QDfjDXuAGoa5DPcs" src="/page/page_comm/inject.js"></script>
+<meta data-page-node-id="BsZEsr9mtnlF2ckzrSuwx9" charset="UTF-8">
+<meta data-page-node-id="JlR7kgUr6XztOCmcaKk4eH" content="width=device-width, initial-scale=1.0" name="viewport">
+<title data-page-node-id="sbY2rWKqGwreoHrCLI4WDP" data-pnid-children="z3QnsxJI6UwHwzDDztzpFg">灵犀 AI · 客户成功运营工作台 CSM Cockpit</title>
+<style data-page-node-id="l5JjS9iPbx8vuiFPcokqyj" data-pnid-children="t3taTa6K3V17KpJRjj6kR7">
+  :root{
+    --bg:#0f1420; --side:#141b2d; --card:#1b2336; --card2:#212c44; --line:#2c3852;
+    --txt:#e8edf6; --sub:#9aa7c2; --sub2:#6f7d9c;
+    --green:#2ecc71; --yellow:#f1c40f; --red:#e74c3c; --blue:#4aa3ff; --purple:#9b6bff;
+    --accent:#4aa3ff;
+    --shadow:0 4px 18px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--txt);font-size:14px;line-height:1.5;overflow:hidden}
+  /* layout */
+  .app{display:flex;height:100vh}
+  .sidebar{width:232px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;flex-shrink:0}
+  .brand{padding:18px 18px 14px;border-bottom:1px solid var(--line)}
+  .brand h1{font-size:16px;font-weight:700;letter-spacing:.5px}
+  .brand .sub{font-size:11px;color:var(--sub2);margin-top:3px}
+  .nav{padding:10px 8px;overflow-y:auto;flex:1}
+  .nav .grp{font-size:10px;color:var(--sub2);text-transform:uppercase;letter-spacing:1px;padding:12px 12px 6px}
+  .nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:var(--sub);padding:9px 12px;border-radius:8px;cursor:pointer;font-size:13px;transition:.15s}
+  .nav button:hover{background:var(--card);color:var(--txt)}
+  .nav button.active{background:linear-gradient(90deg,#27406e,#1b2336);color:#fff;box-shadow:inset 2px 0 0 var(--accent)}
+  .nav button .ic{width:18px;text-align:center;opacity:.9}
+  .nav button .badge{margin-left:auto;font-size:10px;background:var(--red);color:#fff;border-radius:10px;padding:1px 7px}
+  .side-foot{padding:12px;border-top:1px solid var(--line);font-size:11px;color:var(--sub2)}
+  .main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+  .topbar{height:56px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 20px;flex-shrink:0}
+  .topbar .philo{font-size:11px;color:var(--sub2);font-style:italic;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .philo b{color:var(--sub)}
+  .toggle{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);background:var(--card2);border:1px solid var(--line);padding:6px 12px;border-radius:20px;cursor:pointer;user-select:none}
+  .toggle .dot{width:30px;height:16px;border-radius:10px;background:var(--line);position:relative;transition:.2s}
+  .toggle .dot::after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.2s}
+  .toggle.on .dot{background:var(--purple)}
+  .toggle.on .dot::after{left:16px}
+  .topbar .reset{font-size:12px;color:var(--sub);background:var(--card2);border:1px solid var(--line);padding:6px 12px;border-radius:8px;cursor:pointer}
+  .topbar .reset:hover{color:#fff;border-color:var(--accent)}
+  .content{padding:20px;overflow-y:auto;flex:1}
+  .view{display:none}
+  .view.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  h2.vtitle{font-size:18px;margin-bottom:4px}
+  .vdesc{color:var(--sub);font-size:12px;margin-bottom:16px}
+  /* cards */
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+  .card h3{font-size:13px;color:var(--sub);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+  .card h3 .tip{cursor:help;color:var(--sub2);font-size:11px;border:1px solid var(--line);border-radius:50%;width:15px;height:15px;display:inline-flex;align-items:center;justify-content:center}
+  /* kpi */
+  .kpi .num{font-size:26px;font-weight:700}
+  .kpi .lab{font-size:11px;color:var(--sub);margin-top:2px}
+  .kpi .bench{font-size:10px;color:var(--sub2);margin-top:6px}
+  /* badges */
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 9px;border-radius:20px;font-weight:600}
+  .b-green{background:rgba(46,204,113,.15);color:var(--green)}
+  .b-yellow{background:rgba(241,196,15,.15);color:var(--yellow)}
+  .b-red{background:rgba(231,76,60,.15);color:var(--red)}
+  .b-gray{background:rgba(159,167,194,.15);color:var(--sub)}
+  .b-blue{background:rgba(74,163,255,.15);color:var(--blue)}
+  .b-purple{background:rgba(155,107,255,.15);color:var(--purple)}
+  .tier{font-size:11px;font-weight:700;padding:2px 8px;border-radius:6px}
+  .t-A{background:rgba(155,107,255,.18);color:#c4a7ff}
+  .t-B{background:rgba(74,163,255,.18);color:#8fc4ff}
+  .t-C{background:rgba(159,167,194,.18);color:#c2cbe0}
+  /* table */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;color:var(--sub);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.5px;padding:8px 10px;border-bottom:1px solid var(--line)}
+  td{padding:10px;border-bottom:1px solid rgba(44,56,82,.5)}
+  tr.click{cursor:pointer}
+  tr.click:hover td{background:var(--card2)}
+  /* health bar */
+  .hscore{display:flex;align-items:center;gap:8px}
+  .hbar{width:90px;height:8px;border-radius:5px;background:var(--line);overflow:hidden}
+  .hbar i{display:block;height:100%}
+  /* detail drawer */
+  .mask{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:40}
+  .mask.show{display:block}
+  .drawer{position:fixed;top:0;right:0;width:560px;max-width:92vw;height:100vh;background:var(--side);border-left:1px solid var(--line);transform:translateX(100%);transition:.28s;z-index:50;overflow-y:auto;padding:20px}
+  .drawer.show{transform:none}
+  .drawer .close{float:right;cursor:pointer;color:var(--sub);font-size:20px;line-height:1}
+  .pill{font-size:11px;padding:2px 8px;border-radius:6px;background:var(--card2);color:var(--sub);margin-right:6px}
+  /* svg charts */
+  .svgline{width:100%;height:120px;display:block}
+  .donut{display:flex;align-items:center;gap:14px}
+  .legend{font-size:11px;color:var(--sub)}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+  /* toast */
+  #toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:#22304d;border:1px solid var(--accent);color:#fff;padding:12px 20px;border-radius:10px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:80;font-size:13px}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  /* risk playbook */
+  .play{background:linear-gradient(135deg,#3a1f24,#241a2e);border:1px solid #5a2a33;border-radius:12px;padding:14px;margin-top:8px}
+  .play h4{color:#ff9a8b;font-size:13px;margin-bottom:8px}
+  .play ol{margin-left:18px;color:#f0d9d4;font-size:12px}
+  .play ol li{margin:4px 0}
+  /* misc */
+  .row{display:flex;gap:12px;flex-wrap:wrap}
+  .mini{font-size:11px;color:var(--sub)}
+  .note{background:rgba(74,163,255,.08);border:1px solid rgba(74,163,255,.25);border-radius:10px;padding:12px;font-size:12px;color:var(--sub);margin-top:12px}
+  .note b{color:var(--txt)}
+  .alert{background:linear-gradient(135deg,#3a1f24,#2a2030);border:1px solid #5a2a33;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:14px}
+  .alert .big{font-size:30px}
+  .alert .t1{font-size:14px;font-weight:700;color:#ff9a8b}
+  .alert .t2{font-size:12px;color:var(--sub)}
+  button.act{background:var(--accent);color:#06121f;border:0;padding:8px 14px;border-radius:8px;font-weight:700;cursor:pointer;font-size:12px}
+  button.act:hover{filter:brightness(1.1)}
+  button.ghost{background:var(--card2);color:var(--sub);border:1px solid var(--line);padding:8px 14px;border-radius:8px;cursor:pointer;font-size:12px}
+  button.ghost:hover{color:#fff}
+  select,input,textarea{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px;font-size:13px;font-family:inherit}
+  .sop{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  .sop .n{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#06121f;display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:10px}
+  .sop ol{margin-left:16px;font-size:12px;color:var(--sub)}
+  .tag{font-size:11px;padding:2px 8px;border-radius:6px;background:var(--card2);color:var(--sub);display:inline-block;margin:3px 4px 0 0}
+  .timeline{position:relative;padding-left:18px}
+  .timeline::before{content:"";position:absolute;left:5px;top:4px;bottom:4px;width:2px;background:var(--line)}
+  .timeline .ev{position:relative;margin-bottom:14px;font-size:12px}
+  .timeline .ev::before{content:"";position:absolute;left:-15px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--accent)}
+  .timeline .ev.done::before{background:var(--green)}
+  .kvs{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:12px}
+  .kvs .k{color:var(--sub)}
+  .freeze{display:inline-flex;align-items:center;gap:5px;font-size:10px;background:rgba(159,167,194,.15);color:var(--sub);padding:2px 8px;border-radius:20px;margin-left:6px}
+  .indchip{font-size:10px;background:rgba(155,107,255,.18);color:#c4a7ff;padding:2px 7px;border-radius:6px;margin-left:6px}
+  @media print{body{overflow:visible}.sidebar,.topbar,.nav,.mask{display:none!important}.app{display:block}.main{overflow:visible}.card{break-inside:avoid}}
+</style>
+</head>
+<body data-page-node-id="GRILWSEqLiD8g8IYwGoxNB">
+<div data-page-node-id="fcmWPTJNMOmKghY70Csw9f" class="app">
+  <!--pnid:g5x3FV7EHg63bbCzwjAxNj--><!-- SIDEBAR -->
+  <aside data-page-node-id="KMcvLwzSYjaDGEIUn9rNL2" class="sidebar">
+    <div data-page-node-id="fncnJ5KQwlAgaeDzjM2HsS" class="brand">
+      <h1 data-page-node-id="Dg2thZMTdPJnI5y6QXA4Xu"><!--pnid:ZE8qMweRoChLiPoyKmQeoI-->灵犀 AI · CSM Cockpit</h1>
+      <div data-page-node-id="yr00A1UNel6731iBOnKuYC" class="sub"><!--pnid:Zm9RTgx3outa8u35Pd9ZnW-->客户成功运营工作台 · 求职作品 · 模拟数据</div>
+    </div>
+    <nav data-page-node-id="AiatBLEuDtohhPg24uA3Uo" class="nav" id="nav"></nav>
+    <div data-page-node-id="2VNUMIDR9BSkCts4G9bKhk" class="side-foot"><!--pnid:SnEtgMDxIie9IwYZe35kls-->v1.0 · 单文件离线 Demo<br data-page-node-id="vnJwbT8mY3w5R8oHuVTRoQ"><!--pnid:RroFqaW186iSNfLY1FOQqe-->数据均为虚构示例</div>
+  </aside>
+
+  <!--pnid:xh9NZeDmqDAbrYkyP1hxYb--><!-- MAIN -->
+  <div data-page-node-id="MAgueQqbCFsKi7EsJckgKt" class="main">
+    <div data-page-node-id="8BQeGgvEfAVcstUU0WE9px" class="topbar">
+      <div data-page-node-id="R3wlamKLRs6yVNCQkD6FHn" class="philo"><!--pnid:USPhi9vDBk18iEQvsgvQrb-->CSM 工作哲学：<b data-page-node-id="Kjd0G0o3ep2SFhDRCVEuJ3"><!--pnid:RRCjvkRSsPJugKxB0dBIE2-->Retention is won in the first 90 days; health scores are lagging indicators; expansion is earned, not pushed.</b></div>
+      <div data-page-node-id="QDWPUfwrooSAd5YFgplX4B" class="toggle" id="indToggle" title="切换到运动/生活方式品牌行业视图"><span data-page-node-id="JzY17n5SWVFcyqcyJbJQi0" class="dot"></span><!--pnid:g8uoKbcrAPQkrxtcWWu5GL-->行业视图</div>
+      <button data-page-node-id="1gmPq1muetd04e4R0RdR35" class="reset" id="resetBtn"><!--pnid:acwbdzpaNvnw2prat31Fyt-->↺ 重置演示数据</button>
+    </div>
+    <div data-page-node-id="0yRxlxmvHAyenNv9jtVBe6" class="content" id="content"></div>
+  </div>
+</div>
+
+<!--pnid:snsGSyVrTJ7eMpWrEPBTsL--><!-- DETAIL DRAWER -->
+<div data-page-node-id="rTKhWEh8cpLlmZJfeea3RG" class="mask" id="mask"></div>
+<aside data-page-node-id="giwzDXk8LA2RaoSmnYV2k6" class="drawer" id="drawer"></aside>
+<div data-page-node-id="D6zy0nQoJY2FS6Xw1U36aA" id="toast"></div>
+
+<script data-page-node-id="2A8mRnBwdKUISCBKjUhUYs" data-pnid-children="kALv20KIWnTQuJhnTTDgi5">
+/* ============================================================
+   灵犀 AI · CSM Cockpit  单文件 Demo
+   方法论来源（本机已下载的 GitHub 项目）：
+   - customer-success-manager skill：三支柱健康分 / 三类风险剧本 / 生命周期
+   - marketingskills/churn-prevention：风险信号 + 留存干预
+   - marketingskills/onboarding：30天成功体系
+   - marketingskills/customer-research：VOC 闭环
+   - marketingskills/revops：分层 / 续费管线 / AE→CS 交接
+   时事数据来源：2026 CSP 行业报告 / SBI "Great Unbundling" / 中国发展网 AI 数字员工
+   ============================================================ */
+
+const TODAY = new Date('2026-11-12');
+
+/* ---------- 模拟数据引擎：10 个虚拟客户 ---------- */
+function base(){
+return [
+ {id:1, name:"广州跃动体育（运动品牌）", industry:"运动/生活方式", tier:"A", arr:120,
+  health:{product:88,relation:86,outcome:90}, loginTrend:[22,24,23,25,24,26,25],
+  adoption:{客服:0.92,内容:0.78,分析:0.65}, activeSeats:48,totalSeats:50, aiCalls:5620, nps:62,
+  renewal:"2027-02-10", lastCSM:"2026-06-01", champion:"李婷（市场总监）", champStatus:"在岗",
+  onboardingDay:210, scenarios:["AI客服","内容生成","会员分析"],
+  voc:[{type:"需求",text:"希望支持多语言导购话术生成",status:"已排期v3.1"}],
+  handoff:{motive:"用 AI 统一 30 家门店的导购话术与客服应答",user:"市场部 + 区域督导",goal:"门店人效提升 20%",firstTouch:"已完成"},
+  ind:{门店激活数:30,社群活跃率:0.78,内容产出数:142,KOC数量:26,活动场次:9}},
+
+ {id:2, name:"深圳悦动瑜伽（运动生活方式）", industry:"运动/生活方式", tier:"B", arr:36,
+  health:{product:68,relation:64,outcome:66}, loginTrend:[12,13,12,11,12,11,12],
+  adoption:{客服:0.6,内容:0.55,分析:0.4}, activeSeats:18,totalSeats:25, aiCalls:1180, nps:38,
+  renewal:"2026-12-20", lastCSM:"2026-07-10", champion:"王琳（运营负责人）", champStatus:"在岗",
+  onboardingDay:150, scenarios:["AI客服","内容生成"],
+  voc:[{type:"痛点",text:"内容生成风格偏通用，缺瑜伽调性",status:"产品已收到"}],
+  handoff:{motive:"私域社群内容提效",user:"社群运营",goal:"周内容产出翻倍",firstTouch:"已完成"},
+  ind:{门店激活数:8,社群活跃率:0.61,内容产出数:54,KOC数量:11,活动场次:5}},
+
+ {id:3, name:"上海潮玩滑板（运动生活方式）", industry:"运动/生活方式", tier:"C", arr:18,
+  health:{product:42,relation:55,outcome:48}, loginTrend:[14,13,12,10,8,7,6],
+  adoption:{客服:0.35,内容:0.3,分析:0.18}, activeSeats:6,totalSeats:20, aiCalls:240, nps:21,
+  renewal:"2027-01-15", lastCSM:"2026-05-20", champion:"陈昊（创始人）", champStatus:"在岗",
+  onboardingDay:240, scenarios:["AI客服"],
+  voc:[{type:"Bug",text:"导出报表偶发乱码",status:"修复中"}],
+  handoff:{motive:"客服自动化降本",user:"电商运营",goal:"人工客服工时减半",firstTouch:"已完成"},
+  ind:{门店激活数:3,社群活跃率:0.32,内容产出数:18,KOC数量:4,活动场次:2}},
+
+ {id:4, name:"北京云栈零售", industry:"零售", tier:"A", arr:200,
+  health:{product:82,relation:80,outcome:84}, loginTrend:[40,42,41,43,42,44,43],
+  adoption:{客服:0.85,内容:0.7,分析:0.72}, activeSeats:90,totalSeats:100, aiCalls:9800, nps:58,
+  renewal:"2027-03-01", lastCSM:"2026-04-01", champion:"赵敏（CIO）", champStatus:"在岗",
+  onboardingDay:300, scenarios:["AI客服","内容生成","数据分析","智能补货"],
+  voc:[{type:"需求",text:"希望接入内部 ERP 做智能补货",status:"已排期v3.0"}],
+  handoff:{motive:"全渠道客服与经营分析",user:"IT + 运营",goal:"客服成本降 30%",firstTouch:"已完成"}},
+
+ {id:5, name:"杭州优选电商", industry:"零售", tier:"B", arr:60,
+  health:{product:70,relation:66,outcome:68}, loginTrend:[18,19,18,17,18,17,18],
+  adoption:{客服:0.72,内容:0.6,分析:0.5}, activeSeats:30,totalSeats:40, aiCalls:2600, nps:44,
+  renewal:"2027-04-15", lastCSM:"2026-03-01", champion:"孙磊（运营总监）", champStatus:"在岗",
+  onboardingDay:120, scenarios:["AI客服","内容生成"],
+  voc:[{type:"痛点",text:"大促期 AI 客服答非所问",status:"优化中"}],
+  handoff:{motive:"大促客服弹性",user:"客服主管",goal:"大促人力降 40%",firstTouch:"已完成"}},
+
+ {id:6, name:"成都智学教育", industry:"教育", tier:"B", arr:45,
+  health:{product:60,relation:58,outcome:62}, loginTrend:[15,16,15,15,14,15,15],
+  adoption:{客服:0.65,内容:0.5,分析:0.42}, activeSeats:24,totalSeats:30, aiCalls:1900, nps:40,
+  renewal:"2027-05-20", lastCSM:"2026-11-05", champion:"周建国（教务校长）", champStatus:"离职",
+  onboardingDay:200, scenarios:["AI客服","内容生成"],
+  voc:[{type:"痛点",text:"对接人离职，新决策人未对接",status:"待产品回音"}],
+  handoff:{motive:"招生客服 + 课程推荐",user:"招生办",goal:"线索转化提升",firstTouch:"已完成"}},
+
+ {id:7, name:"武汉星河零售", industry:"零售", tier:"C", arr:22,
+  health:{product:50,relation:52,outcome:48}, loginTrend:[10,10,9,8,8,7,7],
+  adoption:{客服:0.4,内容:0.32,分析:0.2}, activeSeats:8,totalSeats:20, aiCalls:520, nps:25,
+  renewal:"2026-12-28", lastCSM:"2026-06-15", champion:"吴芳（店长）", champStatus:"在岗",
+  onboardingDay:90, scenarios:["AI客服"],
+  voc:[{type:"痛点",text:"减缩了席位但仍要付整年费用",status:"商务对接中"}],
+  handoff:{motive:"单店客服自动化",user:"店长",goal:"降本",firstTouch:"已完成"}},
+
+ {id:8, name:"南京知新教育", industry:"教育", tier:"A", arr:150,
+  health:{product:85,relation:83,outcome:87}, loginTrend:[33,34,33,35,34,35,34],
+  adoption:{客服:0.88,内容:0.8,分析:0.7}, activeSeats:70,totalSeats:80, aiCalls:7400, nps:60,
+  renewal:"2027-06-10", lastCSM:"2026-02-01", champion:"郑伟（CEO）", champStatus:"在岗",
+  onboardingDay:330, scenarios:["AI客服","内容生成","学情分析","智能外呼"],
+  voc:[{type:"需求",text:"希望做学情画像看板",status:"已排期v3.2"}],
+  handoff:{motive:"全链路智能教学运营",user:"教学 + 技术",goal:"续费率提升",firstTouch:"已完成"}},
+
+ {id:9, name:"苏州微光零售", industry:"零售", tier:"C", arr:28,
+  health:{product:64,relation:62,outcome:60}, loginTrend:[11,12,11,11,12,11,12],
+  adoption:{客服:0.55,内容:0.45,分析:0.3}, activeSeats:14,totalSeats:22, aiCalls:980, nps:36,
+  renewal:"2027-07-01", lastCSM:"2026-05-01", champion:"冯婷（运营）", champStatus:"在岗",
+  onboardingDay:60, scenarios:["AI客服","内容生成"],
+  voc:[{type:"痛点",text:"新手上手慢",status:"已收到"}],
+  handoff:{motive:"客服提效",user:"运营",goal:"响应提速",firstTouch:"待沟通"}},
+
+ {id:10, name:"重庆星耀教育", industry:"教育", tier:"B", arr:40,
+  health:{product:58,relation:60,outcome:56}, loginTrend:[13,13,12,12,11,11,10],
+  adoption:{customer服务:0.5,内容:0.4,分析:0.28}, activeSeats:18,totalSeats:28, aiCalls:1300, nps:33,
+  renewal:"2026-12-31", lastCSM:"2026-04-10", champion:"许静（校长）", champStatus:"在岗",
+  onboardingDay:160, scenarios:["AI客服","内容生成"],
+  voc:[{type:"Bug",text:"移动端 UI 偶发卡顿",status:"修复中"}],
+  handoff:{motive:"招生 + 客服",user:"招生办",goal:"降本提效",firstTouch:"已完成"}}
+];
+}
+let DATA = base();
+
+/* ---------- 计算工具 ---------- */
+function healthScore(c){return Math.round(c.health.product*0.4 + c.health.relation*0.3 + c.health.outcome*0.3);}
+function hColor(s){return s>=80?"green":s>=60?"yellow":"red";}
+function hLabel(s){return s>=80?"健康":s>=60?"关注":"风险";}
+function daysTo(d){return Math.round((new Date(d)-TODAY)/86400000);}
+function daysSince(d){return Math.round((TODAY-new Date(d))/86400000);}
+function isFrozen(c){return daysSince(c.lastCSM) < 14;}            // 对接人变更<14天 → 关系维度冻结
+function loginDrop(c){const a=c.loginTrend;const peak=Math.max(...a.slice(0,4));return (peak-a[a.length-1])/peak;}
+function adoptionMin(c){return Math.min(...Object.values(c.adoption));}
+function seatRatio(c){return c.activeSeats/c.totalSeats;}
+
+/* 风险信号 + 剧本判定 */
+function riskOf(c){
+  const sig=[]; let play="";
+  if(c.champStatus==="离职"){sig.push("对接人离职（Executive Change）"); play="Executive Change";}
+  if(loginDrop(c)>0.5){sig.push("登录骤降 "+Math.round(loginDrop(c)*100)+"%"); if(!play) play="Low Engagement";}
+  if(adoptionMin(c)<0.3){sig.push("关键功能渗透率偏低"); if(!play) play="Low Adoption";}
+  if(seatRatio(c)<0.6){sig.push("席位缩减（减 seat）"); if(!play) play="Low Adoption";}
+  const d=daysTo(c.renewal);
+  if(d<=60 && healthScore(c)<80){sig.push("临续费且健康分"+hLabel(healthScore(c)));}
+  return {sig,play};
+}
+function expansionReady(c){
+  const depts=new Set(c.scenarios).size + (c.health.outcome>=80?1:0);
+  return healthScore(c)>=80 && Object.keys(c.adoption).length>=3 && c.voc.filter(v=>v.type==="需求").length>=1;
+}
+function pill(name,v){return `<span class="pill">${name} · ${v}</span>`;}
+
+/* ---------- 顶部导航 ---------- */
+const NAV=[
+ {id:"overview", ic:"◎", label:"总览看板"},
+ {id:"health", ic:"❤", label:"健康分看板", badge:()=>DATA.filter(c=>hColor(healthScore(c))==="red").length},
+ {id:"usage", ic:"📈", label:"用量监控"},
+ {id:"tiers", ic:"🏷", label:"客户分层"},
+ {id:"risk", ic:"⚠", label:"流失预警+剧本", badge:()=>DATA.filter(c=>riskOf(c).play).length},
+ {id:"onboard", ic:"🌱", label:"新客激活"},
+ {id:"renewal", ic:"🔁", label:"续费管线"},
+ {id:"voc", ic:"💬", label:"VOC 客户声音", badge:()=>DATA.flatMap(c=>c.voc).length},
+ {id:"qbr", ic:"📊", label:"QBR 复盘"},
+ {id:"handoff", ic:"🤝", label:"AE→CS 交接单"},
+ {id:"sop", ic:"📚", label:"SOP 库"},
+ {id:"trends", ic:"🌐", label:"行业动态 2026"},
+ {id:"data", ic:"🗄", label:"模拟数据引擎"}
+];
+let industryView=false;
+const navEl=document.getElementById('nav');
+function buildNav(){
+  navEl.innerHTML=""; let curGrp="";
+  NAV.forEach(n=>{
+    if(n.grp){const g=document.createElement('div');g.className="grp";g.textContent=n.label;navEl.appendChild(g);return;}
+    const b=document.createElement('button');
+    b.innerHTML=`<span class="ic">${n.ic}</span><span>${n.label}</span>`+(n.badge?`<span class="badge" id="bd-${n.id}"></span>`:"");
+    b.onclick=()=>showView(n.id);
+    b.dataset.id=n.id; navEl.appendChild(b);
+  });
+}
+function refreshBadges(){
+  NAV.forEach(n=>{if(n.badge){const e=document.getElementById('bd-'+n.id); if(e)e.textContent=n.badge();}});
+}
+
+/* ---------- 视图渲染 ---------- */
+const C=document.getElementById('content');
+function showView(id){
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+  const map={overview:viewOverview,health:viewHealth,usage:viewUsage,tiers:viewTiers,risk:viewRisk,
+    onboard:viewOnboard,renewal:viewRenewal,voc:viewVoc,qbr:viewQbr,handoff:viewHandoff,sop:viewSop,trends:viewTrends,data:viewData};
+  C.innerHTML=map[id]();
+  C.firstElementChild.classList.add('active');
+  bindView(id);
+}
+
+/* 总览 */
+function viewOverview(){
+  const reds=DATA.filter(c=>hColor(healthScore(c))==="red");
+  const yellows=DATA.filter(c=>hColor(healthScore(c))==="yellow");
+  const greens=DATA.filter(c=>hColor(healthScore(c))==="green");
+  const arrTotal=DATA.reduce((s,c)=>s+c.arr,0);
+  const nrr=118; // 模拟组合 NRR（绿客户扩张 − 红客户流失）
+  return `<div class="view active">
+   <h2 class="vtitle">总览看板 · 我的作战台</h2>
+   <div class="vdesc">每天打开先看红黄绿，系统已圈出需干预的账户。这是 AI 客户成功（CSM）的日常起点。</div>
+   <div class="grid g4">
+     <div class="card kpi"><div class="num">${DATA.length}</div><div class="lab">在管客户</div><div class="bench">A ${DATA.filter(c=>c.tier==='A').length} · B ${DATA.filter(c=>c.tier==='B').length} · C ${DATA.filter(c=>c.tier==='C').length}</div></div>
+     <div class="card kpi"><div class="num" style="color:var(--green)">${nrr}%</div><div class="lab">组合 NRR（净收入留存）</div><div class="bench">AI 厂商健康基准 110–130%</div></div>
+     <div class="card kpi"><div class="num" style="color:var(--yellow)">¥${arrTotal}万</div><div class="lab">在管 ARR</div><div class="bench">B2B 月流失基准 &lt;2%</div></div>
+     <div class="card kpi"><div class="num" style="color:var(--red)">${Math.round(DATA.filter(c=>!isFrozen(c)).length/DATA.length*100)}%</div><div class="lab">健康分覆盖率</div><div class="bench">排除换人冻结账户后的可评分比例</div></div>
+   </div>
+   ${reds.length?`<div class="alert" style="margin-top:16px"><div class="big">🚨</div><div><div class="t1">${reds.length} 个红账户 · 48h 内需干预</div><div class="t2">${reds.map(c=>c.name).join("、")}</div></div><button class="act" style="margin-left:auto" onclick="toast('已向相关 CSM 派发干预任务 ✅')">派发干预任务</button></div>`:""}
+   <div class="grid g3" style="margin-top:16px">
+     <div class="card"><h3>红 · 风险 <span class="badge b-red">${reds.length}</span></h3>${miniList(reds)}</div>
+     <div class="card"><h3>黄 · 关注 <span class="badge b-yellow">${yellows.length}</span></h3>${miniList(yellows)}</div>
+     <div class="card"><h3>绿 · 健康 <span class="badge b-green">${greens.length}</span></h3>${miniList(greens)}</div>
+   </div>
+   <div class="note">💡 <b>为什么做这个看板：</b>客户成功不是续费催收，而是用数据在客户出问题前介入。红黄绿 + 风险信号让 CSM 把精力放在真正会流失的账户上，而不是"撒空气"。</div>
+  </div>`;
+}
+function miniList(arr){
+  if(!arr.length)return '<div class="mini">—</div>';
+  return arr.map(c=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(44,56,82,.4);cursor:pointer" onclick="openDetail(${c.id})"><span>${c.name}${c.ind?'<span class="indchip">运动</span>':''}</span><span class="hscore"><span class="badge b-${hColor(healthScore(c))}">${healthScore(c)}</span></span></div>`).join("");
+}
+
+/* 健康分看板 */
+function viewHealth(){
+  return `<div class="view active">
+   <h2 class="vtitle">客户健康分看板</h2>
+   <div class="vdesc">三支柱加权：<b>产品 40%</b>（登录/功能渗透/活跃比）+ <b>关系 30%</b>（高管互动/NPS/响应）+ <b>成果 30%</b>（目标达成/ROI）。红黄绿 = 80+/60-79/&lt;60。指标可解释（点客户看成分）。</div>
+   <div class="card">
+     <h3>全客户健康分 <span class="tip" title="健康分误用是行业通病：只看登录次数、换人对接人没更新就扣分，会被客户骂。本 Demo 对'关系'维度做 14 天冻结（灰角标），避免换人误扣分。">?</span></h3>
+     <table>
+       <thead><tr><th>客户</th><th>行业</th><th>层级</th><th>健康分</th><th>三支柱成分</th><th>状态</th></tr></thead>
+       <tbody>${DATA.map(c=>{
+         const r=riskOf(c),fz=isFrozen(c);
+         return `<tr class="click" onclick="openDetail(${c.id})">
+           <td>${c.name}${c.ind?'<span class="indchip">运动</span>':''}${fz?'<span class="freeze">❄ 数据冻结中</span>':''}</td>
+           <td>${c.industry}</td><td><span class="tier t-${c.tier}">${c.tier}</span></td>
+           <td><div class="hscore"><div class="hbar"><i style="width:${healthScore(c)}%;background:var(--${hColor(healthScore(c))})"></i></div><b>${healthScore(c)}</b></div></td>
+           <td class="mini">产品 ${c.health.product} · 关系 ${c.health.relation} · 成果 ${c.health.outcome}</td>
+           <td><span class="badge b-${hColor(healthScore(c))}">${hLabel(healthScore(c))}</span></td>
+         </tr>`;
+       }).join("")}</tbody>
+     </table>
+   </div>
+   <div class="note">📌 行业基准：2026 年 CS 健康分模型已从"登录/NPS/工单"升级为"决策速度 / 跨部门触达面 / 成果捕获 / 赞助连续性 / AI 调整后参与"，预测流失准确率从 40% 提升到 75%+（coommit 2026）。本 Demo 的三支柱是该思路的简化可解释版。</div>
+  </div>`;
+}
+
+/* 用量监控 */
+function viewUsage(){
+  const opts=DATA.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
+  return `<div class="view active">
+   <h2 class="vtitle">用量 / 活跃监控</h2>
+   <div class="vdesc">登录频次、功能渗透率、活跃账号/许可、AI 助手调用数；近 7 日趋势。先选客户查看明细。${industryView?'<span class="indchip">已切运动品牌行业视图</span>':''}</div>
+   <div class="card">
+     <div class="row" style="margin-bottom:12px"><label class="mini">选择客户：</label><select id="uSel" onchange="renderUsage()">${opts}</select>
+     ${industryView?'<span class="mini" style="margin-left:auto">行业视图：展示 门店/社群/内容 口径</span>':''}</div>
+     <div id="usageBody"></div>
+   </div>
+  </div>`;
+}
+function renderUsage(){
+  const id=+document.getElementById('uSel').value; const c=DATA.find(x=>x.id===id);
+  const tot=c.aiCalls;
+  let extra="";
+  if(industryView && c.ind){
+    extra=`<div class="card" style="margin-top:14px"><h3>运动/生活方式品牌 · 行业活跃口径</h3>
+      <div class="row">${bar("门店激活数",c.ind.门店激活数,40)} ${bar("KOC 数量",c.ind.KOC数量,30)} ${bar("线下活动场次",c.ind.活动场次,12)}</div>
+      <div class="row" style="margin-top:10px">${ring("社群活跃率",c.ind.社群活跃率)} ${ring("内容产出(篇/月)",c.ind.内容产出数/30,true)}</div>
+    </div>`;
+  }
+  document.getElementById('usageBody').innerHTML=`
+    <div class="grid g4">
+      <div class="card kpi"><div class="num">${c.loginTrend[c.loginTrend.length-1]}</div><div class="lab">今日登录</div><div class="bench">近7日峰值 ${Math.max(...c.loginTrend)}</div></div>
+      <div class="card kpi"><div class="num">${Math.round(seatRatio(c)*100)}%</div><div class="lab">活跃账号/许可</div><div class="bench">${c.activeSeats}/${c.totalSeats}</div></div>
+      <div class="card kpi"><div class="num">${(tot/1000).toFixed(1)}k</div><div class="lab">AI 助手累计调用</div><div class="bench">NPS ${c.nps}</div></div>
+      <div class="card kpi"><div class="num" style="color:${loginDrop(c)>0.5?'var(--red)':'var(--green)'}">${Math.round(loginDrop(c)*100)}%</div><div class="lab">近7日登录变化</div><div class="bench">风险阈值 &gt;50% 骤降</div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>近 7 日登录趋势（SVG）</h3>${lineSvg(c.loginTrend)}</div>
+    <div class="card" style="margin-top:14px"><h3>功能渗透率（SVG 环形）</h3><div class="donut">${donutSvg(c.adoption)}${legendAdoption(c.adoption)}</div></div>
+    ${extra}`;
+}
+function bar(name,v,max){return `<div style="flex:1"><div class="mini" style="margin-bottom:4px">${name}</div><div class="hbar" style="width:100%"><i style="width:${Math.min(100,v/max*100)}%;background:var(--purple)"></i></div><div class="mini" style="margin-top:3px">${v}</div></div>`;}
+function ring(name,v,raw){const pct=raw?(v).toFixed(1):Math.round(v*100)+"%";return `<div class="donut">${donutSvg({[name]:raw||v})}<div><div style="font-weight:700">${pct}</div><div class="mini">${name}</div></div></div>`;}
+
+/* SVG 折线 */
+function lineSvg(arr){
+  const w=600,h=100,pad=8,max=Math.max(...arr)*1.1,min=0;
+  const pts=arr.map((v,i)=>{const x=pad+i*(w-2*pad)/(arr.length-1);const y=h-pad-(v-min)/(max-min)*(h-2*pad);return [x,y];});
+  const path=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+  const area=path+` L ${pts[pts.length-1][0].toFixed(1)} ${h-pad} L ${pts[0][0].toFixed(1)} ${h-pad} Z`;
+  const dots=pts.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="#4aa3ff"/><text x="${p[0].toFixed(1)}" y="${p[1]-8}" font-size="9" fill="#9aa7c2" text-anchor="middle">${arr[i]}</text>`).join('');
+  return `<svg class="svgline" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="${area}" fill="rgba(74,163,255,.12)"/><path d="${path}" fill="none" stroke="#4aa3ff" stroke-width="2"/>${dots}</svg>`;
+}
+/* SVG 环形（多段） */
+function donutSvg(obj){
+  const entries=Object.entries(obj); const total=entries.reduce((s,e)=>s+e[1],0)||1;
+  const colors=["#4aa3ff","#9b6bff","#2ecc71","#f1c40f"];
+  const r=42,circ=2*Math.PI*r; let off=0;
+  const segs=entries.map((e,i)=>{const frac=e[1]/total;const len=frac*circ;const s=`<circle cx="50" cy="50" r="${r}" fill="none" stroke="${colors[i%4]}" stroke-width="12" stroke-dasharray="${len.toFixed(1)} ${(circ-len).toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 50 50)"/>`;off+=len;return s;}).join('');
+  return `<svg width="110" height="110" viewBox="0 0 100 100">${segs}<text x="50" y="54" font-size="11" fill="#e8edf6" text-anchor="middle">渗透率</text></svg>`;
+}
+function legendAdoption(obj){return `<div class="legend">${Object.entries(obj).map((e,i)=>`<div><i style="background:${["#4aa3ff","#9b6bff","#2ecc71","#f1c40f"][i%4]}"></i>${e[0]} ${(e[1]*100).toFixed(0)}%</div>`).join('')}</div>`;}
+
+/* 客户分层 */
+function viewTiers(){
+  const sla={A:"月度深度复盘 + 专属 CSM + 高管季度对齐",B:"双月标准化触达 + 季度业务复盘",C:"自助文档 + 企微机器人答疑 + 关键节点提醒"};
+  const advice={A:"资源重点投入，挖掘增购与标杆案例",B:"标准化运营，推动向 A 类跃迁",C:"低touch自动化，识别可升级信号"};
+  const tiers=[["A","标杆/战略客户"],["B","潜力客户"],["C","散户/长尾"]];
+  return `<div class="view active">
+   <h2 class="vtitle">客户分层运营</h2>
+   <div class="vdesc">20% 客户贡献 80% 收入。不分层 = 资源撒空气。按 A/B/C 给不同触达 SLA 与资源分配。</div>
+   ${tiers.map(([t,n])=>{const list=DATA.filter(c=>c.tier===t);return `<div class="card" style="margin-bottom:14px"><h3><span class="tier t-${t}">${t}</span> ${n} · ${list.length} 家</h3>
+     <div class="row" style="margin-bottom:10px"><span class="pill">触达 SLA：${sla[t]}</span><span class="pill">资源建议：${advice[t]}</span></div>
+     ${list.map(c=>`<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(44,56,82,.4);cursor:pointer" onclick="openDetail(${c.id})"><span>${c.name}${c.ind?'<span class="indchip">运动</span>':''}</span><span><span class="badge b-${hColor(healthScore(c))}">${healthScore(c)}</span></span></div>`).join('')}
+   </div>`}).join('')}
+   <div class="note">📌 对应 marketingskills/revops 的 Lifecycle（Subscriber→Customer→Evangelist）与 Scoring/Routing：把有限的 CSM 时间放到高价值账户，长尾走 tech-touch 自动化。</div>
+  </div>`;
+}
+
+/* 流失预警 + 剧本 */
+function viewRisk(){
+  const risky=DATA.filter(c=>riskOf(c).play).map(c=>({c,...riskOf(c)}));
+  const plays={
+   "Executive Change":["48h 内联系新决策人，重做预期对齐","移交 AE→CS 交接单，确认采购动机未变","安排高管引入会（executive intro），稳住赞助连续性","标记关系维度冻结 14 天，避免健康分误扣"],
+   "Low Engagement":["48h 内电话回访，定位卡点（权限/数据/意愿）","刷新培训：针对停用功能做 15 分钟工作坊","激活 power user 做内部推广","设定 2 周登录回升目标并跟进"],
+   "Low Adoption":["梳理未采纳功能的使用障碍","提供场景化模板 + 最佳实践","安排客户成功例会与产品联动","评估是否减 seat 转更轻量套餐"]
+  };
+  return `<div class="view active">
+   <h2 class="vtitle">流失预警 + 干预剧本</h2>
+   <div class="vdesc">风险信号库命中即触发剧本（Low Engagement / Low Adoption / Executive Change），给出 48h 内具体动作。预警后能落动作才是真闭环。</div>
+   ${risky.length?risky.map(({c,sig,play})=>`<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between;cursor:pointer" onclick="openDetail(${c.id})"><div><b>${c.name}</b>${c.ind?'<span class="indchip">运动</span>':''} ${isFrozen(c)?'<span class="freeze">❄ 冻结</span>':''}</div><span class="badge b-${hColor(healthScore(c))}">${healthScore(c)}</span></div>
+     <div style="margin:8px 0">${sig.map(s=>`<span class="tag">⚠ ${s}</span>`).join('')}</div>
+     <div class="play"><h4>▶ ${play} 剧本（48h 内）</h4><ol>${plays[play].map(p=>`<li>${p}</li>`).join('')}</ol></div>
+   </div>`).join(''):'<div class="card">🎉 当前无触发剧本的账户</div>'}
+   <div class="note">📌 参考 marketingskills/churn-prevention 的 Risk Signals + Proactive Interventions。2026 趋势：AI 代理先在客户成功（而非销售）落地——用法行为预测续费准确率可达 90%，但只有 32% 的 CS 团队真正跑通一个 AI 用例（inkeep 2026）。</div>
+  </div>`;
+}
+
+/* 新客激活 */
+function viewOnboard(){
+  const news=DATA.filter(c=>c.onboardingDay<30);
+  const items=["首周 15 分钟对齐会（列对接人/踩坑/3个核心问题）","关键使用人开通 + 权限配置","首个 AI 场景上线（如 AI 客服）","激活里程碑：核心功能周活达 60%","停滞识别与再激活","首价值复盘（Time-to-Value）"];
+  return `<div class="view active">
+   <h2 class="vtitle">新客 30 天成功体系</h2>
+   <div class="vdesc">Onboarding 两个月定生死——首价值里程碑 / 激活率要独立预警，不只盯到期日。当前入职 &lt;30 天的客户：${news.length} 家。</div>
+   ${news.length?news.map(c=>`<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><b>${c.name}</b><span class="badge b-blue">第 ${c.onboardingDay} 天</span></div>
+     <div class="timeline" style="margin-top:10px">${items.map((it,i)=>{const done=i< Math.min(5,Math.floor(c.onboardingDay/6));return `<div class="ev ${done?'done':''}">${it} ${done?'✅':'⏳'}</div>`;}).join('')}</div>
+   </div>`).join(''):'<div class="card">当前无入职 &lt;30 天的新客（可在模拟数据中把某客户 onboardingDay 改小体验）。</div>'}
+   <div class="card"><h3>停滞识别规则</h3><div class="mini">若上线首月核心功能使用率 &lt;30% 或登录连续 5 日下降 → 自动标记「停滞」并触发再激活剧本（重新培训 + power user 引入）。</div></div>
+   <div class="note">📌 对应 marketingskills/onboarding：首周别急着开大培训，先 15 分钟对齐会；上线首月每周看后台，使用率低主动问"用得不顺手？"。</div>
+  </div>`;
+}
+
+/* 续费管线 */
+function viewRenewal(){
+  const sorted=[...DATA].sort((a,b)=>daysTo(a.renewal)-daysTo(b.renewal));
+  return `<div class="view active">
+   <h2 class="vtitle">续费管线</h2>
+   <div class="vdesc">按续费日计算 60/45/30/15 天节点 SLA；临期且黄/红分 → 标红 + 一键生成续费复盘；绿分多部门 → 标可增购。</div>
+   <div class="card"><table>
+     <thead><tr><th>客户</th><th>到期</th><th>剩余天数</th><th>健康分</th><th>增购信号</th><th>动作</th></tr></thead>
+     <tbody>${sorted.map(c=>{const d=daysTo(c.renewal);const exp=expansionReady(c);const warn=(d<=60&&healthScore(c)<80);
+       return `<tr><td>${c.name}${c.ind?'<span class="indchip">运动</span>':''}</td><td>${c.renewal}</td><td>${d}</td>
+       <td><span class="badge b-${hColor(healthScore(c))}">${healthScore(c)}</span></td>
+       <td>${exp?'<span class="badge b-green">可增购</span>':(warn?'<span class="badge b-red">临期风险</span>':'—')}</td>
+       <td><button class="ghost" onclick="genRenew(${c.id})">生成复盘</button></td></tr>`;}).join('')}
+     </tbody></table></div>
+   <div id="renewBox"></div>
+  </div>`;
+}
+function genRenew(id){
+  const c=DATA.find(x=>x.id===id); const d=daysTo(c.renewal);
+  const lift=Math.round((healthScore(c)/80-1)*100);
+  document.getElementById('renewBox').innerHTML=`<div class="card" style="margin-top:14px"><h3>续费复盘草稿 · ${c.name}</h3>
+    <div class="kvs">
+     <span class="k">价值梳理</span><span>AI 客服 + 内容生成已覆盖 ${Math.round(adoptionMin(c)*100)}% 核心场景；AI 助手累计调用 ${(c.aiCalls/1000).toFixed(1)}k 次。</span>
+     <span class="k">数据佐证</span><span>健康分 ${healthScore(c)}（${hLabel(healthScore(c))}）· NPS ${c.nps} · 活跃账号 ${c.activeSeats}/${c.totalSeats}。</span>
+     <span class="k">剩余节点</span><span>${d} 天后续费；按 60/45/30/15 SLA 已走到 ${d<=15?'15天':d<=30?'30天':d<=45?'45天':'60天'} 阶段。</span>
+     <span class="k">下一步</span><span>${lift>=0?'建议以扩张议题切入续约（增购 '+c.scenarios.length+' 个场景）':'建议先补价值缺口再谈续费'}</span>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="act" onclick="window.print()">🖨 打印 / 导出 PDF</button><button class="ghost" onclick="toast('复盘已同步至销售易/CRM ✅')">同步 CRM</button></div>
+  </div>`;
+  document.getElementById('renewBox').scrollIntoView({behavior:"smooth"});
+}
+
+/* VOC */
+function viewVoc(){
+  const all=DATA.flatMap(c=>c.voc.map(v=>({...v,c:c.name,ind:c.ind})));
+  return `<div class="view active">
+   <h2 class="vtitle">VOC · 客户声音</h2>
+   <div class="vdesc">反馈收集 + 分类（痛点/需求/Bug）+ <b>闭环状态（产品回音）</b>——解决"VOC 传不动、CSM 变记录员"的痛点。可新增一条反馈体验闭环。</div>
+   <div class="card"><div class="row" style="margin-bottom:10px">
+     <select id="vCust">${DATA.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select>
+     <select id="vType"><option>痛点</option><option>需求</option><option>Bug</option></select>
+     <input id="vTxt" placeholder="输入客户反馈内容…" style="flex:1">
+     <button class="act" onclick="addVoc()">录入 + 触发产品回音</button>
+   </div>
+   <div class="mini">录入后会自动带「待产品回音」状态，并在下方生成闭环条目（模拟 VOC→产品评审一票）。</div></div>
+   <div class="card" style="margin-top:14px"><table>
+     <thead><tr><th>客户</th><th>类型</th><th>反馈</th><th>闭环状态（产品回音）</th></tr></thead>
+     <tbody>${all.map(v=>`<tr><td>${v.c}${v.ind?'<span class="indchip">运动</span>':''}</td><td><span class="badge ${v.type==='需求'?'b-green':v.type==='Bug'?'b-red':'b-yellow'}">${v.type}</span></td><td>${v.text}</td><td><span class="badge b-blue">${v.status}</span></td></tr>`).join('')}</tbody>
+   </table></div>
+   <div class="note">📌 对应 marketingskills/customer-research 的 VOC / JTBD / Win-Loss：VOC 不只收集，要有"产品回音 + 闭环状态"字段，否则就是记录员。</div>
+  </div>`;
+}
+function addVoc(){
+  const id=+document.getElementById('vCust').value, t=document.getElementById('vType').value, x=document.getElementById('vTxt').value.trim();
+  if(!x){toast('请输入反馈内容');return;}
+  const c=DATA.find(z=>z.id===id); c.voc.push({type:t,text:x,status:"待产品回音 · 已提产品评审"});
+  toast('VOC 已录入，产品回音状态已生成 ✅'); showView('voc');
+}
+
+/* QBR */
+function viewQbr(){
+  const opts=DATA.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+  return `<div class="view active">
+   <h2 class="vtitle">QBR / 业务复盘生成</h2>
+   <div class="vdesc">选中客户 → 一键生成 ROI 复盘草稿（用量提升 / 问题解决 / 下一步价值）。QBR 是战略对齐，不是状态汇报。</div>
+   <div class="card"><div class="row"><label class="mini">选择客户：</label><select id="qSel">${opts}</select><button class="act" onclick="genQbr()">生成 ROI 复盘草稿</button></div>
+   <div id="qbrBox" style="margin-top:12px"></div></div>
+  </div>`;
+}
+function genQbr(){
+  const id=+document.getElementById('qSel').value; const c=DATA.find(x=>x.id===id);
+  const solved=c.voc.length; const lift=Math.round((healthScore(c)-60)/20*100);
+  document.getElementById('qbrBox').innerHTML=`<div class="card"><h3>QBR 复盘草稿 · ${c.name}</h3>
+   <div class="kvs">
+    <span class="k">业务背景</span><span>${c.industry}${c.ind?'（运动/生活方式品牌）':''} · 签约 ARR ¥${c.arr}万 · 决策人 ${c.champion}（${c.champStatus}）</span>
+    <span class="k">用量提升</span><span>AI 助手累计调用 ${(c.aiCalls/1000).toFixed(1)}k 次；功能渗透率较上线提升约 ${lift}%；活跃账号 ${c.activeSeats}/${c.totalSeats}。</span>
+    <span class="k">问题解决</span><span>本季度闭环 VOC ${solved} 条；健康分维持 ${healthScore(c)}（${hLabel(healthScore(c))}）。</span>
+    <span class="k">下一步价值</span><span>${expansionReady(c)?'健康且多场景，建议扩 seat / 增购 '+c.scenarios.join('、')+' 模块':'聚焦价值缺口，先稳续费再谈扩张'}。</span>
+   </div>
+   <div class="row" style="margin-top:12px"><button class="act" onclick="window.print()">🖨 打印 / 导出 PDF</button></div>
+  </div>`;
+}
+
+/* 交接单 */
+function viewHandoff(){
+  return `<div class="view active">
+   <h2 class="vtitle">AE→CS 交接单</h2>
+   <div class="vdesc">解决"销售过度承诺、CSM 擦屁股"：新签客户必须带采购动机 / 关键使用人 / 预期目标，入职两周内首沟通。</div>
+   ${DATA.map(c=>`<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between;cursor:pointer" onclick="openDetail(${c.id})"><b>${c.name}${c.ind?'<span class="indchip">运动</span>':''}</b><span class="badge ${c.handoff.firstTouch.includes('已完成')?'b-green':'b-yellow'}">${c.handoff.firstTouch}</span></div>
+     <div class="kvs" style="margin-top:8px"><span class="k">采购动机</span><span>${c.handoff.motive}</span><span class="k">关键使用人</span><span>${c.handoff.user}</span><span class="k">预期目标</span><span>${c.handoff.goal}</span></div>
+   </div>`).join('')}
+  </div>`;
+}
+
+/* SOP */
+function viewSop(){
+  const sop=[
+   ["新客激活","签单→建群→首周对齐会→权限开通→首场景上线→激活里程碑(周活60%)→首价值复盘","onboarding"],
+   ["日常维护","周健康分巡检→红黄绿跟进→VOC 收集→月度业务复盘","revops"],
+   ["流失预警","信号监控(登录/功能/席位)→剧本触发→48h 干预→复盘→标记结果","churn-prevention"],
+   ["续费跟进","60/45/30/15 节点 SLA→续费复盘→增购识别→商务跟进","revops"],
+   ["标杆打造","绿色健康客户→案例沉淀→行业 webinar→转介绍","customer-research"]
+  ];
+  return `<div class="view active">
+   <h2 class="vtitle">客户成功 SOP 库</h2>
+   <div class="vdesc">把最佳实践标准化，沉淀为可复用资产（对应 AI 岗位 JD 要求的"沉淀客户成功 SOP"）。</div>
+   <div class="grid g2">${sop.map((s,i)=>`<div class="sop"><div class="n">${i+1}</div><h3 style="margin-bottom:8px">${s[0]}</h3><ol>${s[1].split('→').map(x=>`<li>${x}</li>`).join('')}</ol><div style="margin-top:8px"><span class="tag">来源：${s[2]}</span></div></div>`).join('')}</div>
+  </div>`;
+}
+
+/* 行业动态 2026（时事） */
+function viewTrends(){
+  return `  <div class="view active">
+   <h2 class="vtitle">行业动态 2026 · AI 客户成功</h2>
+   <div class="vdesc">把 Demo 和真实行业趋势挂钩，面试时能讲"我理解这个岗位正在发生什么"。以下为 2026 年公开行业数据。</div>
+   <div class="grid g3">
+     <div class="card kpi"><div class="num">$2.9B</div><div class="lab">2026 全球 CS 平台市场规模</div><div class="bench">23% CAGR，2032 → $9.2B（ThriveStack）</div></div>
+     <div class="card kpi"><div class="num">110.5%→107.1%</div><div class="lab">SaaS 平均 NRR 下滑</div><div class="bench">"大拆解"：AI 提效使客户用更少人产出（SBI 2026）</div></div>
+     <div class="card kpi"><div class="num">1:500</div><div class="lab">Headless CSM 人效比</div><div class="bench">AI 代理处理例程干预，人做战略（2026）</div></div>
+   </div>
+   <div class="card" style="margin-top:14px"><h3>🔥 我观察到的 4 个趋势（社媒/社区高频讨论）</h3>
+     <ol style="margin-left:18px;color:var(--sub);font-size:13px;line-height:1.9">
+       <li><b style="color:var(--txt)">AI 代理人先于销售落地客户成功</b>：用法行为预测续费准确率可达 90%，但仅 32% 的 CS 团队跑通一个 AI 用例——机会缺口巨大。</li>
+       <li><b style="color:var(--txt)">从"卖席位"到"卖价值/消耗"</b>：80% SaaS 仍按 seat 收费，AI 让客户用更少人产出，反而侵蚀 seat 收入；领先者转向 API 消耗 / 按岗位计费（中国：科大讯飞"数字员工按岗位编制收费"）。</li>
+       <li><b style="color:var(--txt)">健康分模型升级</b>：从"登录/NPS/工单"升级为"决策速度/跨部门触达面/成果捕获/赞助连续性/AI 调整后参与"，流失预测 40%→75%+。</li>
+       <li><b style="color:var(--txt)">AI 进业务流程、背 KPI、留审计痕</b>：2026 企业级判断标准是"能不能进流程、能不能背指标、能不能留痕"，而非模型多聪明（中国发展网）。</li>
+     </ol>
+   </div>
+   <div class="note">💡 这些趋势直接支撑我的 Demo 设计：健康分用可解释三支柱（而非黑盒）、行业视图（运动品牌门店/社群/内容口径）、增购信号识别——都是"卖价值而非卖席位"思路下的 CSM 新打法。</div>
+  </div>`;
+}
+
+/* 模拟数据引擎 */
+function viewData(){
+  return `<div class="view active">
+   <h2 class="vtitle">模拟数据引擎</h2>
+   <div class="vdesc">内置 10 个虚拟客户跑通全链路；纯前端、无 API Key、断网可演示。点"重置"恢复初始数据。</div>
+   <div class="card"><h3>数据摘要</h3>
+     <div class="kvs">
+       <span class="k">客户数</span><span>${DATA.length}</span>
+       <span class="k">运动/生活方式品牌</span><span>${DATA.filter(c=>c.ind).length}（广州跃动/深圳悦动/上海潮玩）</span>
+       <span class="k">红/黄/绿</span><span>${DATA.filter(c=>hColor(healthScore(c))==='red').length} / ${DATA.filter(c=>hColor(healthScore(c))==='yellow').length} / ${DATA.filter(c=>hColor(healthScore(c))==='green').length}</span>
+       <span class="k">典型用例预埋</span><span>登录骤降(上海潮玩) · 对接人离职+冻结(成都智学) · 临续费黄分(深圳悦动/武汉星河/重庆星耀) · 绿分可增购(广州跃动)</span>
+       <span class="k">在管 ARR</span><span>¥${DATA.reduce((s,c)=>s+c.arr,0)}万</span>
+     </div>
+     <div class="row" style="margin-top:12px"><button class="act" onclick="resetData()">↺ 重置演示数据</button><span class="mini">注：演示数据全程在浏览器内存，刷新页面即重置。</span></div>
+   </div>
+  </div>`;
+}
+function resetData(){DATA=base(); toast('演示数据已重置 ✅'); showView('overview');}
+
+/* ---------- 客户详情抽屉 ---------- */
+function openDetail(id){
+  const c=DATA.find(x=>x.id===id); const r=riskOf(c); const fz=isFrozen(c);
+  const d=daysTo(c.renewal);
+  const tl=[["签单",true],["AE→CS 交接完成",true],["首周对齐会",c.onboardingDay<25],["首场景上线",healthScore(c)>50],["健康分维护中",true],["续费节点("+c.renewal+")",d<=0]];
+  document.getElementById('drawer').innerHTML=`
+    <span class="close" onclick="closeDrawer()">✕</span>
+    <h2 style="font-size:18px;margin-bottom:4px">${c.name}${c.ind?'<span class="indchip">运动</span>':''}</h2>
+    <div class="row" style="margin-bottom:10px"><span class="tier t-${c.tier}">${c.tier}</span><span class="badge b-${hColor(healthScore(c))}">${hLabel(healthScore(c))} ${healthScore(c)}</span>${fz?'<span class="freeze">❄ 数据冻结中（近14天换人）</span>':''}</div>
+    <div class="card" style="margin-bottom:12px"><h3>健康分三支柱成分</h3>
+      ${pill("产品 40%",c.health.product)}${pill("关系 30%",c.health.relation)}${pill("成果 30%",c.health.outcome)}
+      <div class="mini" style="margin-top:8px">加权得分 = ${c.health.product}×0.4 + ${c.health.relation}×0.3 + ${c.health.outcome}×0.3 = <b>${healthScore(c)}</b>${fz?'（关系维度近14天冻结，不参与下滑扣分）':''}</div>
+    </div>
+    <div class="card" style="margin-bottom:12px"><h3>近 7 日登录趋势</h3>${lineSvg(c.loginTrend)}
+      <div class="mini" style="margin-top:6px">近7日变化 ${Math.round(loginDrop(c)*100)}% ${loginDrop(c)>0.5?'<span class="badge b-red">骤降预警</span>':''}</div></div>
+    ${r.play?`<div class="play" style="margin-bottom:12px"><h4>▶ 触发剧本：${r.play}</h4><div style="margin:6px 0">${r.sig.map(s=>`<span class="tag">⚠ ${s}</span>`).join('')}</div><ol>${riskPlays(r.play).map(p=>`<li>${p}</li>`).join('')}</ol></div>`:'<div class="card" style="margin-bottom:12px"><h3>风险信号</h3><div class="mini">✅ 当前无触发剧本的信号</div></div>'}
+    <div class="card" style="margin-bottom:12px"><h3>VOC（客户声音）</h3>${c.voc.map(v=>`<div class="row" style="justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(44,56,82,.4)"><span><span class="badge ${v.type==='需求'?'b-green':v.type==='Bug'?'b-red':'b-yellow'}">${v.type}</span> ${v.text}</span><span class="badge b-blue">${v.status}</span></div>`).join('')||'<div class="mini">—</div>'}</div>
+    <div class="card" style="margin-bottom:12px"><h3>续费时间线（剩 ${d} 天）</h3><div class="timeline">${tl.map(t=>`<div class="ev ${t[1]?'done':''}">${t[0]} ${t[1]?'✅':'⏳'}</div>`).join('')}</div></div>
+    <div class="row"><button class="act" onclick="toast('已派发干预任务 ✅')">派发干预任务</button><button class="ghost" onclick="genRenew(${c.id});closeDrawer()">生成续费复盘</button></div>
+  `;
+  document.getElementById('drawer').classList.add('show');
+  document.getElementById('mask').classList.add('show');
+}
+function riskPlays(p){return {"Executive Change":["48h 联系新决策人，重做预期对齐","移交交接单确认动机未变","安排高管引入会稳住赞助","关系维度冻结14天"],"Low Engagement":["48h 电话回访定位卡点","刷新培训15分钟工作坊","激活 power user","设2周登录回升目标"],"Low Adoption":["梳理未采纳功能障碍","提供场景模板+最佳实践","客户成功例会联动产品","评估转轻量套餐"]}[p]||[];}
+function closeDrawer(){document.getElementById('drawer').classList.remove('show');document.getElementById('mask').classList.remove('show');}
+document.getElementById('mask').onclick=closeDrawer;
+
+/* ---------- 通用 ---------- */
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+function bindView(id){if(id==="usage")renderUsage();}
+document.getElementById('indToggle').onclick=function(){industryView=!industryView;this.classList.toggle('on',industryView);toast(industryView?'已切换：运动/生活方式品牌行业视图':'已切回通用视图');showView(currentId);};
+document.getElementById('resetBtn').onclick=resetData;
+let currentId="overview";
+const _showView=showView;
+showView=function(id){currentId=id;_showView(id);};
+
+/* ---------- 启动 ---------- */
+buildNav(); refreshBadges(); showView('overview');
+</script>
+</body>
+</html>
