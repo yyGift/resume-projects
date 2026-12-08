@@ -1,4 +1,4 @@
-# 简历作品集 · Resume Projects
+# 个人作品集 · Personal Projects
 
 两个面向业务岗位的**纯前端、单文件**工具 Demo。打开 HTML 即可使用，不需要安装环境、不需要后端；内置数据均为模拟演示数据。
 
